@@ -97,6 +97,10 @@ Everything runs on [Render](https://render.com). One Blueprint (`render.yaml`) c
 - **Review.** A PR the factory doesn't merge on its own waits in your Inbox. Merge it from the dashboard or on GitHub.
 - **Tune it.** **Settings** sets the default harness and model and how many jobs run at once. Each repo on **Repositories** sets its own autonomy, harness and cap.
 
+## Self-hosted deployment
+
+The factory runs on the `rig-hostinger-2` VPS. Open the [dashboard](https://rig-hostinger-2.tail4d96b3.ts.net:8448).
+
 ## Deploy your factory
 
 You need a Render account with a payment method, a GitHub account that can install apps on your repositories, and a credential for at least one agent (an Anthropic, OpenAI, Cursor or xAI key, or a subscription login). Every step happens in a browser. It takes about 15 minutes, most of it the first build.
