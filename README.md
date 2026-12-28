@@ -95,6 +95,7 @@ Everything runs on [Render](https://render.com). One Blueprint (`render.yaml`) c
 - **Answer.** When an agent asks, the question shows in your Inbox, on Home and on the job. Reply there, in Slack or on the Linear issue.
 - **Steer or take over.** On a running job, type into the steer box to redirect the agent, or press **Take over** to drive the job yourself.
 - **Review.** A PR the factory doesn't merge on its own waits in your Inbox. Merge it from the dashboard or on GitHub.
+- **Review a finished job.** Use **Timeline** to trace the agent's work and **History** to see who did what. After the sandbox expires, open the pull request from **Diff** to see the pushed changes.
 - **Tune it.** **Settings** sets the default harness and model and how many jobs run at once. Each repo on **Repositories** sets its own autonomy, harness and cap.
 
 ## Self-hosted deployment
