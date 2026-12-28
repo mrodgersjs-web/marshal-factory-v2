@@ -1,0 +1,13 @@
+{
+  "runtimes": {
+    "bun": "1.4.5"
+  },
+  "setup": [
+    "bun install --frozen-lockfile"
+  ],
+  "checks": {
+    "typecheck": "bun run typecheck",
+    "lint": "bun run lint",
+    "test": "SKIP_DB_TESTS=1 bun test packages/core"
+  }
+}
