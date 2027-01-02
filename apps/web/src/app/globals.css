@@ -122,40 +122,39 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
+  --rig-sky: linear-gradient(175deg, #fff, #e7f2fb 38%, #69b3fc);
+  --rig-night: #0b1622;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  --background: var(--color-white);
-  --foreground: var(--color-neutral-800);
-  --card: var(--color-white);
-  --card-foreground: var(--color-neutral-800);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-neutral-800);
-  --primary: #0057ff;
-  --primary-foreground: var(--color-white);
-  --secondary: --alpha(var(--color-black) / 4%);
-  --secondary-foreground: var(--color-neutral-800);
-  --muted: --alpha(var(--color-black) / 4%);
-  --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black));
-  /* Text tiers hold 4.5:1 on the darkest surface text sits on, a muted or accent fill (#f0f0f0 here). Faint is the lightest gray that does. */
-  --faint-foreground: color-mix(in srgb, var(--color-neutral-500) 95%, var(--color-black));
-  /* A shade under the fill, so accent text also holds 4.5:1 on its own low-alpha tint. */
-  --primary-text: color-mix(in srgb, var(--primary) 90%, var(--color-black));
-  --accent: --alpha(var(--color-black) / 4%);
-  --accent-foreground: var(--color-neutral-800);
-  --destructive: var(--color-red-500);
-  --destructive-foreground: var(--color-red-700);
-  /* Cyan, not blue: info marks work in progress, and blue is reserved for the accent that means "needs you". */
-  --info: var(--color-cyan-500);
-  --info-foreground: var(--color-cyan-700);
-  --success: var(--color-emerald-500);
-  --success-foreground: var(--color-emerald-700);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-700);
-  --border: --alpha(var(--color-black) / 8%);
-  --input: --alpha(var(--color-black) / 10%);
-  --ring: #0057ff;
-  --code: var(--color-white);
+  --background: #ffffff;
+  --foreground: #01050b;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #0e4a80;
+  --primary-foreground: #ffffff;
+  --secondary: #ebeef5;
+  --secondary-foreground: #072d4f;
+  --muted: #ebeef5;
+  --muted-foreground: #365f86;
+  --faint-foreground: #456382;
+  --primary-text: #0e4a80;
+  --accent: #e7f2fb;
+  --accent-foreground: #072d4f;
+  --destructive: #b42a20;
+  --destructive-foreground: #a2251e;
+  --info: #158fd4;
+  --info-foreground: #0e598c;
+  --success: #1168a5;
+  --success-foreground: #0e4a80;
+  --warning: #966529;
+  --warning-foreground: #724614;
+  --border: #dbe1ed;
+  --input: #b8c4da;
+  --ring: #1168a5;
+  --code: #f6f8fa;
   --code-foreground: var(--foreground);
   --code-highlight: --alpha(var(--color-black) / 4%);
   --chart-1: var(--color-violet-600);
@@ -163,27 +162,27 @@
   --chart-3: var(--color-orange-500);
   --chart-4: var(--color-pink-600);
   --chart-5: var(--color-lime-600);
-  --sidebar: var(--color-neutral-50);
-  --sidebar-foreground: color-mix(in srgb, var(--color-neutral-800) 64%, var(--sidebar));
+  --sidebar: #f6f8fa;
+  --sidebar-foreground: #072d4f;
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: --alpha(var(--color-black) / 4%);
-  --sidebar-accent-foreground: var(--color-neutral-800);
-  --sidebar-border: --alpha(var(--color-black) / 6%);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 
   --stage-queued: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
-  --stage-triage: var(--color-sky-500);
-  --stage-investigating: var(--color-violet-500);
-  --stage-implementing: var(--color-teal-500);
-  --stage-verifying: var(--color-amber-500);
-  --stage-pr: var(--color-indigo-500);
+  --stage-triage: #7791b2;
+  --stage-investigating: #507aaa;
+  --stage-implementing: #158fd4;
+  --stage-verifying: #0e4a80;
+  --stage-pr: #246294;
   --stage-waiting: var(--primary);
   --stage-merged: var(--success);
   --stage-failed: var(--destructive);
 
-  --tool-execute: var(--color-amber-500);
-  --tool-execute-foreground: var(--color-amber-600);
+  --tool-execute: var(--info);
+  --tool-execute-foreground: var(--info-foreground);
   --tool-edit: var(--color-orange-500);
   --tool-edit-foreground: var(--color-orange-600);
 
@@ -211,37 +210,35 @@
 }
 
 .dark {
-  --background: color-mix(in srgb, var(--color-neutral-950) 95%, var(--color-white));
-  --foreground: var(--color-neutral-100);
-  --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --card-foreground: var(--color-neutral-100);
-  --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --popover-foreground: var(--color-neutral-100);
-  /* The lightest blue that still holds white text at 4.5:1; the ring needs no text on it, so it goes lighter. */
-  --primary: #2a6bff;
-  --primary-foreground: var(--color-white);
-  --secondary: --alpha(var(--color-white) / 4%);
-  --secondary-foreground: var(--color-neutral-100);
-  --muted: --alpha(var(--color-white) / 4%);
-  /* The darkest gray that holds 4.5:1 on a muted fill over a card (#242424). Faint has no room below it, so the two match. */
-  --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 82%, var(--color-white));
-  --faint-foreground: var(--muted-foreground);
-  /* The primary fill must hold white text, so accent text takes a lighter blue that holds 4.5:1 on muted fills and on its own tint. */
-  --primary-text: #6694ff;
-  --accent: --alpha(var(--color-white) / 4%);
-  --accent-foreground: var(--color-neutral-100);
-  --destructive: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
-  --destructive-foreground: var(--color-red-400);
-  --info: var(--color-cyan-500);
-  --info-foreground: var(--color-cyan-400);
-  --success: var(--color-emerald-500);
-  --success-foreground: var(--color-emerald-400);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-400);
-  --border: --alpha(var(--color-white) / 6%);
-  --input: --alpha(var(--color-white) / 8%);
-  --ring: #3d7bff;
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --rig-sky: linear-gradient(175deg, #01050b, #031528 42%, #0e4a80);
+  --background: #01050b;
+  --foreground: #ffffff;
+  --card: #020e1b;
+  --card-foreground: var(--foreground);
+  --popover: #07192b;
+  --popover-foreground: var(--foreground);
+  --primary: #158fd4;
+  --primary-foreground: #01050b;
+  --secondary: #0a223a;
+  --secondary-foreground: #d5dcea;
+  --muted: #0e2338;
+  --muted-foreground: #adc1dc;
+  --faint-foreground: #9daecc;
+  --primary-text: #85cdf4;
+  --accent: #052441;
+  --accent-foreground: #d5dcea;
+  --destructive: #bb342b;
+  --destructive-foreground: #ff9c93;
+  --info: #5eb2e1;
+  --info-foreground: #9ecfea;
+  --success: #78bee6;
+  --success-foreground: #b9ddf2;
+  --warning: #e6b976;
+  --warning-foreground: #f5cf9b;
+  --border: #1e3348;
+  --input: #405a73;
+  --ring: #78bee6;
+  --code: #031528;
   --code-foreground: var(--foreground);
   --code-highlight: --alpha(var(--color-white) / 4%);
   --chart-1: var(--color-violet-400);
@@ -249,22 +246,22 @@
   --chart-3: var(--color-orange-400);
   --chart-4: var(--color-pink-400);
   --chart-5: var(--color-lime-400);
-  --sidebar: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-  --sidebar-foreground: color-mix(in srgb, var(--color-neutral-100) 64%, var(--sidebar));
+  --sidebar: #020e1b;
+  --sidebar-foreground: #d5dcea;
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: --alpha(var(--color-white) / 4%);
-  --sidebar-accent-foreground: var(--color-neutral-100);
-  --sidebar-border: --alpha(var(--color-white) / 5%);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 
-  --stage-triage: var(--color-sky-400);
-  --stage-investigating: var(--color-violet-400);
-  --stage-implementing: var(--color-teal-400);
-  --stage-verifying: var(--color-amber-400);
-  --stage-pr: var(--color-indigo-400);
+  --stage-triage: #8397b5;
+  --stage-investigating: #6491c5;
+  --stage-implementing: #158fd4;
+  --stage-verifying: #9ecfea;
+  --stage-pr: #78bee6;
 
-  --tool-execute-foreground: var(--color-amber-400);
+  --tool-execute-foreground: var(--info-foreground);
   --tool-edit-foreground: var(--color-orange-400);
 
   --syntax-keyword: var(--color-violet-300);
@@ -295,6 +292,76 @@
 }
 
 @layer components {
+  /* OpenDesign's RIG Bots workspace uses the website's gold mark and navy marble. */
+  .rig-mark {
+    display: inline-block;
+    flex-shrink: 0;
+    background: url("./rig-mark.svg") center / contain no-repeat;
+  }
+
+  .rig-masthead {
+    color: #fff;
+    background-color: var(--rig-night);
+    background-image:
+      linear-gradient(105deg, rgb(7 16 26 / 96%), rgb(14 58 99 / 84%)),
+      url("./rig-marble.webp");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .rig-panel {
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--card);
+    box-shadow: 0 2px 6px rgb(7 45 79 / 4%);
+  }
+
+  .rig-workspace {
+    background-image: var(--rig-sky);
+    background-size: 100% 100svh;
+    background-repeat: no-repeat;
+    background-position: top;
+    background-color: var(--sidebar);
+    background-attachment: fixed;
+  }
+
+  .rig-masthead [data-slot="button"],
+  .rig-panel .press[data-slot="button"],
+  main.rig-workspace .press {
+    border-radius: 999px;
+
+    &::before {
+      border-radius: inherit;
+    }
+  }
+
+  .rig-job-tabs [data-slot="tabs-tab"] {
+    min-height: 2.125rem;
+    border-radius: 999px;
+  }
+
+  .rig-job-tabs [aria-selected="true"] {
+    background: var(--accent);
+    color: var(--primary-text);
+    font-weight: 600;
+  }
+
+  .rig-job-tabs [data-slot="tab-indicator"] {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .rig-job-tabs [data-slot="tabs-tab"] {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rig-job-tabs [aria-selected="true"] {
+      border-color: Highlight;
+    }
+  }
+
   .timeline-enter {
     transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
     @starting-style {

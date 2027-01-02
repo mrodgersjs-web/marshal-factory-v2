@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { createContext, type ReactElement, type ReactNode, use, useEffect, useState, useTransition } from "react";
 import { signOut } from "@/app/actions";
-import { LogoTile } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { insideLayer, isTyping } from "@/components/kit/use-list-keys";
 import { KEYS, pressedKey } from "@/components/palette/shortcuts";
@@ -19,6 +19,7 @@ import { Menu, MenuItem, MenuLinkItem, MenuPopup, MenuSeparator, MenuTrigger } f
 import { Sheet, SheetPopup, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@/components/ui/tooltip";
 import { UserAvatar } from "@/components/user-avatar";
+import { APP_TITLE } from "@/lib/page-title";
 import { cn } from "@/lib/utils";
 import { useBoard } from "../../live/board-provider";
 import { badgeOf } from "../../live/use-board-feed";
@@ -81,7 +82,7 @@ function AccountMenu({ login, collapsed }: { login: string; collapsed: boolean }
     <Menu>
       <MenuTrigger
         aria-label={`Account menu for ${login}`}
-        className="flex h-7 min-w-0 flex-1 cursor-pointer items-center gap-2 overflow-hidden rounded-md px-1.5 text-left text-[13px] outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-accent"
+        className="flex h-10 min-w-0 flex-1 cursor-pointer items-center gap-2 overflow-hidden rounded-md px-1.5 text-left text-[13px] outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-accent"
       >
         <UserAvatar login={login} size="sm" />
         <span className={cn("min-w-0 flex-1 truncate", fade)}>{login}</span>
@@ -176,7 +177,7 @@ function SearchButton({ collapsed, onNavigate }: { collapsed: boolean; onNavigat
           onNavigate?.();
           openPalette();
         }}
-        className="flex h-7 cursor-pointer items-center gap-2 overflow-hidden rounded-md border border-input bg-input/30 px-2.5 text-[13px] text-muted-foreground outline-none hover:bg-input/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        className="flex h-10 shrink-0 cursor-pointer items-center gap-3 overflow-hidden rounded-lg border border-input bg-card px-[11px] text-sm pointer-coarse:h-11 text-muted-foreground outline-none hover:bg-input/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         <SearchIcon aria-hidden className="size-4 shrink-0" />
         <span className={cn("min-w-0 flex-1 truncate text-left", fade)}>Search</span>
@@ -202,19 +203,18 @@ function Sidebar({ role, login, setup, collapsed, onToggle, onNavigate }: Sideba
   const inboxCount = useInboxCount();
   const fade = cn("transition-opacity duration-150", collapsed && "pointer-events-none opacity-0");
   return (
-    <div className="flex h-full min-h-0 flex-col text-sm whitespace-nowrap">
-      {/* Centering in the 43px row below the border would put the tile at y 11.5 and blur its edges. */}
-      <div className="flex h-11 shrink-0 items-start border-b px-1.5 pt-1.5">
-        <Link href="/" onClick={onNavigate} className="flex h-8 min-w-0 items-center gap-2 rounded-md px-2 outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <LogoTile />
-          <span className={cn("min-w-0 truncate font-medium", fade)}>Marshal Factory</span>
+    <div className="flex h-full min-h-0 flex-col bg-sidebar text-sm whitespace-nowrap text-sidebar-foreground">
+      <div className="rig-masthead flex h-16 shrink-0 items-center px-2">
+        <Link href="/" onClick={onNavigate} aria-label={`${APP_TITLE} home`} className="flex h-11 min-w-0 items-center gap-3 rounded-lg px-1 outline-none focus-visible:ring-2 focus-visible:ring-white">
+          <Logo className={collapsed ? "h-5 w-10" : "h-6 w-[52px]"} />
+          <span className={cn("min-w-0 truncate border-s border-white/30 ps-3 text-base font-semibold tracking-tight", fade)}>Product Factory</span>
         </Link>
       </div>
-      <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto px-1.5 py-2 [scrollbar-width:thin]">
+      <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto px-3 py-4 [scrollbar-width:thin]">
         <SearchButton collapsed={collapsed} onNavigate={onNavigate} />
         {groups.map((group) => (
-          <div key={group.label} className="flex flex-col gap-px">
-            <div className="relative flex h-6 items-center px-2.5">
+          <div key={group.label} className="flex flex-col gap-0.5">
+            <div className="relative flex h-7 items-center px-3 font-medium">
               <span className={cn("text-xs text-muted-foreground", fade)}>{group.label}</span>
               {collapsed ? <span aria-hidden className="absolute inset-x-3 top-1/2 h-px bg-border" /> : null}
             </div>
@@ -231,7 +231,7 @@ function Sidebar({ role, login, setup, collapsed, onToggle, onNavigate }: Sideba
                     aria-current={on ? "page" : undefined}
                     aria-label={name}
                     className={cn(
-                      "relative flex h-7 items-center gap-2 overflow-hidden rounded-md px-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                      "relative flex h-10 items-center gap-3 overflow-hidden rounded-lg px-3 text-sm pointer-coarse:h-11 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                       navItemTone(on),
                     )}
                   >
@@ -257,7 +257,7 @@ function Sidebar({ role, login, setup, collapsed, onToggle, onNavigate }: Sideba
           </RailTip>
         </div>
       ) : null}
-      <div className="flex h-10 shrink-0 items-center gap-1 border-t px-1.5">
+      <div className="flex h-14 shrink-0 items-center gap-1 border-t px-3">
         <AccountMenu login={login} collapsed={collapsed} />
         {onToggle && !collapsed ? (
           <RailTip collapsed label={<ToggleTip collapsed={false} />}>
@@ -315,21 +315,21 @@ export function AppShell({ role, login, setup, defaultCollapsed, children }: { r
             className="fixed top-2 left-2 z-50 -translate-y-16 rounded-md bg-background px-3 py-1.5 text-[13px] font-medium shadow-xs/5 ring-2 ring-ring transition-transform focus-visible:translate-y-0 motion-reduce:transition-none">
             Skip to content
           </a>
-          <div className="flex min-h-dvh w-full bg-background">
+          <div className="rig-workspace flex min-h-dvh w-full md:gap-3 md:px-3">
             <LayoutGroup id="sidebar">
               <motion.aside
                 aria-label="Sidebar"
-                animate={{ width: collapsed ? 48 : 232 }}
+                animate={{ width: collapsed ? 64 : 248 }}
                 initial={false}
                 transition={spring}
                 data-collapsed={collapsed || undefined}
-                className="sticky top-0 hidden h-dvh shrink-0 self-start overflow-hidden border-e md:block"
+                className="sticky top-3 my-3 hidden h-[calc(100dvh-1.5rem)] shrink-0 self-start overflow-hidden rounded-[22px] border border-sidebar-border shadow-sm/5 md:block"
               >
                 <Sidebar {...sidebar} collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
               </motion.aside>
             </LayoutGroup>
             <Sheet open={navOpen} onOpenChange={setNavOpen}>
-              <SheetPopup side="left" className="w-64 max-w-[85%] md:hidden">
+              <SheetPopup side="left" className="w-72 max-w-[90%] md:hidden [&>button]:text-white [&>button]:hover:bg-white/15 [&>button]:focus-visible:ring-white">
                 <SheetTitle className="sr-only">Navigation</SheetTitle>
                 <LayoutGroup id="sidebar-sheet">
                   <div className="h-full">
@@ -338,7 +338,7 @@ export function AppShell({ role, login, setup, defaultCollapsed, children }: { r
                 </LayoutGroup>
               </SheetPopup>
             </Sheet>
-            <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+            <div className="flex min-w-0 flex-1 flex-col bg-background md:border-x">{children}</div>
           </div>
         </Shell>
       </PaletteProvider>

@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { RenderCredit } from "@/components/brand/render-credit";
+import { APP_TITLE } from "@/lib/page-title";
 import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils";
 import { LiveStatus } from "./live-status";
@@ -61,7 +61,7 @@ export function Page({ title, crumb, parent, actions, trail, summary, width = "3
                 <ChevronRightIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground/60" />
               </>
             ) : null}
-            {title === undefined ? <span className="min-w-0 truncate font-medium">{crumb}</span> : <h1 className={cn("min-w-0 truncate font-medium", trail && "shrink-0")}>{title}</h1>}
+            {title === undefined ? <span className="min-w-0 truncate font-medium">{crumb}</span> : <h1 className={cn("min-w-0 truncate text-base font-semibold tracking-tight", trail && "shrink-0")}>{title}</h1>}
             {trail ? (
               <>
                 <ChevronRightIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground/60" />
@@ -79,7 +79,7 @@ export function Page({ title, crumb, parent, actions, trail, summary, width = "3
           </div>
         )}
       </main>
-      <footer className="bottom-0 z-10 flex h-10 [@media(min-height:32rem)]:sticky shrink-0 items-center gap-3 border-t bg-background px-4 text-xs text-muted-foreground">
+      <footer className="bottom-0 z-10 flex h-10 [@media(min-height:32rem)]:sticky shrink-0 items-center gap-3 border-t bg-sidebar px-4 text-xs text-muted-foreground">
         {summary ? <span className="min-w-0 truncate tabular-nums">{summary}</span> : null}
         <span className="ms-auto flex items-center gap-4">
           <LiveStatus />
@@ -87,9 +87,7 @@ export function Page({ title, crumb, parent, actions, trail, summary, width = "3
             <Kbd>[</Kbd>
             sidebar
           </span>
-          <RenderCredit className="shrink-0">
-            <span className="hidden sm:inline">Runs on </span>Render
-          </RenderCredit>
+          <span className="shrink-0 font-medium">{APP_TITLE}</span>
         </span>
       </footer>
     </>

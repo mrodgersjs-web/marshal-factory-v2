@@ -1,7 +1,7 @@
 import { type BoardCard, boardCard, localWorkflowsRequested, type TaskStarter } from "@factory/core";
 import { createDatabase, type Database, listBoard, type SealingKeys, sealingKeysFrom } from "@factory/db";
 import { createLens, LENS_LIMITS, type Lens, type LensOptions, loadLensScript } from "@factory/driver/lens";
-import { localSandboxRoot, renderSandboxApi, renderTasks, resolveWorkspaceId, workflowSlug } from "@factory/sandbox";
+import { localSandboxRoot, renderKeyRequired, sandboxBackend, sandboxWiring, taskStarter } from "@factory/sandbox";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -18,8 +18,9 @@ export const DRIVER_TIMEOUT_MS = 1_500;
 
 function env(name: "DATABASE_URL" | "RENDER_API_KEY" | "ANTHROPIC_API_KEY"): string {
   const value = process.env[name];
-  if (!value) throw new Error(`${name} is not set`);
-  return value;
+  // A self-hosted factory has no Render account, so the key is required only when Render is the backend.
+  if (!value && (name !== "RENDER_API_KEY" || renderKeyRequired(process.env))) throw new Error(`${name} is not set`);
+  return value ?? "";
 }
 
 // Next loads this module once per bundle layer (pages, route handlers, server actions) in one process. Each copy
@@ -48,8 +49,7 @@ export function liveBoard(): SharedRead<BoardCard[]> {
 let starter: Promise<TaskStarter> | undefined;
 
 export function tasks(): Promise<TaskStarter> {
-  const apiKey = env("RENDER_API_KEY");
-  starter ??= workflowSlug(apiKey, process.env).then((slug) => renderTasks(apiKey, slug, { localDev: localWorkflowsRequested(process.env) }));
+  starter ??= taskStarter(process.env);
   starter.catch(() => {
     starter = undefined;
   });
@@ -66,15 +66,17 @@ export function lensDist(cwd = process.cwd()): string {
   return found;
 }
 
-async function renderLens(opts: LensOptions): Promise<Lens> {
-  const apiKey = env("RENDER_API_KEY");
-  return createLens(renderSandboxApi(apiKey, await resolveWorkspaceId(apiKey, process.env.RENDER_WORKSPACE_ID)), opts);
+async function backendLens(opts: LensOptions): Promise<Lens> {
+  const wiring = await sandboxWiring(process.env);
+  return createLens(wiring.api, opts);
 }
 
-/** Locally the sandboxes are the local workflow server's directories, so the Lens reads them there instead of on Render. */
+/** Local verify keeps its sandboxes as directories on disk, so the Lens reads them there. The Docker backend serves the
+ * same Lens over its own containers; only a factory with neither backend reads Render. */
 export function lens(): Promise<Lens> {
   const opts: LensOptions = { clock: () => new Date(), script: () => loadLensScript(lensDist()) };
-  sandboxLens ??= localWorkflowsRequested(process.env) ? Promise.resolve(localLens(localSandboxRoot(process.env), opts)) : renderLens(opts);
+  const onDisk = sandboxBackend(process.env) === "render" && localWorkflowsRequested(process.env);
+  sandboxLens ??= onDisk ? Promise.resolve(localLens(localSandboxRoot(process.env), opts)) : backendLens(opts);
   sandboxLens.catch(() => {
     sandboxLens = undefined;
   });

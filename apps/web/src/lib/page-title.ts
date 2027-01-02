@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const APP_TITLE = "Marshal Factory";
+export const APP_TITLE = "RIG Product Factory";
 
 const SEPARATOR = " · ";
 

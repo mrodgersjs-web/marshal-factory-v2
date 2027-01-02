@@ -91,7 +91,7 @@ function StepNode({ status, live }: { status: StepStatus; live: boolean }) {
     <span className="relative z-10 flex size-5 shrink-0 items-center justify-center bg-background">
       <AnimatePresence initial={false} mode="popLayout">
         {status === "done" ? (
-          <motion.span animate={nodeShown} className={cn(solid, "bg-success text-white")} exit={nodeIn} initial={nodeIn} key="done" transition={enter}>
+          <motion.span animate={nodeShown} className={cn(solid, "bg-success text-primary-foreground")} exit={nodeIn} initial={nodeIn} key="done" transition={enter}>
             <CheckIcon className="size-3" strokeWidth={3} />
           </motion.span>
         ) : status === "running" ? (
@@ -169,7 +169,7 @@ function Plan({ steps, live, slotWait, footer }: { steps: PlanStep[]; live: bool
     <>
       <div>
         <div className="mb-2 flex items-baseline justify-between">
-          <h2 className="font-medium">Plan</h2>
+          <h2 className="text-base font-semibold tracking-tight">Plan</h2>
           <span className="text-xs text-muted-foreground tabular-nums">
             Step {activeStep + 1} of {steps.length}
           </span>
@@ -228,7 +228,7 @@ function Stats({ view, computeSeconds }: { view: JobView; computeSeconds: number
   const toolCalls = Object.values(view.trace.tools).reduce((n, calls) => n + calls, 0);
   const harness = harnessLine(view.harness);
   return (
-    <dl className="grid grid-cols-3 gap-x-3 gap-y-1.5 border-t pt-3 text-xs @3xl:mt-auto @3xl:grid-cols-1">
+    <dl className="grid grid-cols-3 gap-x-3 gap-y-2 rounded-lg bg-sidebar p-3 text-xs @3xl:mt-auto @3xl:grid-cols-1">
       {[
         { label: "Tokens", node: tokens === null ? "—" : <Rolling format={(n) => Math.round(n).toLocaleString("en-US")} value={tokens} />, title: undefined },
         { label: "Cost", node: cost.text, title: cost.title ?? undefined },
@@ -433,20 +433,20 @@ function Header({ job, view, status, now, liveSince, titled }: { job: string; vi
   const [error, setError] = useState<string | null>(null);
   useHoldFocus(job, view);
   return (
-    <header className="relative flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5">
+    <header className={cn("relative flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b px-4", titled ? "rig-masthead dark py-4 @3xl:px-6 @3xl:py-5" : "py-2.5")}>
       <HeaderError message={error} onDismiss={() => setError(null)} />
       {titled ? (
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-card text-foreground shadow-xs/5">
-          <BotIcon aria-hidden className="size-4" />
+        <span className="hidden size-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-[#9ecfea] @md:flex">
+          <BotIcon aria-hidden className="size-6" />
         </span>
       ) : null}
       <div className="min-w-48 flex-1">
         {titled ? (
-          <div className="flex min-w-0 items-center gap-2">
-            <PageHeading className="break-words @max-6xl:line-clamp-2 @6xl:truncate" title={view.title ?? undefined}>
+          <div className="mb-1 flex min-w-0 items-center gap-3">
+            <PageHeading className="break-words text-xl font-semibold tracking-tight @md:text-2xl @max-6xl:line-clamp-2 @6xl:truncate" title={view.title ?? undefined}>
               {view.title}
             </PageHeading>
-            {view.repo ? <span className="hidden max-w-[40%] shrink-0 truncate rounded-md bg-muted px-1.5 font-mono text-[11px] text-muted-foreground @md:inline" title={view.repo}>{view.repo}</span> : null}
+            {view.repo ? <span className="hidden max-w-[36%] shrink-0 truncate rounded-md bg-white/10 px-2 py-1 font-mono text-xs text-[#d5dcea] @md:inline" title={view.repo}>{view.repo}</span> : null}
           </div>
         ) : null}
         <div className="overflow-hidden">
@@ -456,7 +456,7 @@ function Header({ job, view, status, now, liveSince, titled }: { job: string; vi
               {turn?.credential ? ` · ${CREDENTIAL_TEXT[turn.credential]}` : null}
             </span>
             <span className="tabular-nums">Attempt {view.attempt}</span>
-            {sandbox !== "none" ? <span data-sandbox={sandbox}>{sandbox === "kept" ? "Render sandbox kept" : "Render sandbox"}</span> : null}
+            {sandbox !== "none" ? <span data-sandbox={sandbox}>{sandbox === "kept" ? "Sandbox kept" : "Sandbox"}</span> : null}
             {!turn && view.stage === "queued" ? (
               <WaitingForSlot />
             ) : turn && isTerminalTurn(turn.state) ? (
@@ -474,11 +474,11 @@ function Header({ job, view, status, now, liveSince, titled }: { job: string; vi
           </p>
         </div>
       </div>
-      <div className="flex w-full flex-col items-start gap-2 @4xl:ms-auto @4xl:w-auto @4xl:flex-row @4xl:items-center">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 @4xl:ms-auto @4xl:w-auto">
         {/* The pill sits at the far end with the clock's slot before it, so neither a header action that comes or goes nor an empty clock moves it. */}
-        <div className="flex items-center gap-2 @4xl:order-last">
+        <div className="flex flex-wrap items-center gap-2 @4xl:order-last">
           {view.checks ? <ChecksPill checks={view.checks} className="hidden @4xl:flex" /> : null}
-          <span className={cn("inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full ps-1.5 pe-2.5 text-xs font-medium whitespace-nowrap", PILL[state.tone])}>
+          <span className={cn("inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap", PILL[state.tone])}>
             <LiveDot live={state.live} tone={state.tone} />
             <AnimatePresence initial={false} mode="wait">
               <motion.span animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} initial={{ opacity: 0, y: 6 }} key={state.label} transition={enter}>
@@ -486,9 +486,12 @@ function Header({ job, view, status, now, liveSince, titled }: { job: string; vi
               </motion.span>
             </AnimatePresence>
           </span>
+          {status === "live" && turn?.state === "running" && !isStopping(view) && !interruptOf(view) && ["triage", "investigating", "implementing", "verifying", "pr"].includes(view.stage) ? (
+            <span className="text-xs font-medium @3xl:hidden">{STAGE_META[view.stage].label}</span>
+          ) : null}
           {over ? null : <time aria-hidden={liveSince === null} className="min-w-10 text-center text-xs text-muted-foreground tabular-nums @4xl:order-first @4xl:text-end">{liveSince !== null ? formatDuration(now - liveSince) : null}</time>}
         </div>
-        <div className="flex items-start gap-2 empty:hidden">
+        <div className="flex flex-wrap items-start gap-2 empty:hidden">
           {driverOfView(view) === null ? <DriverBar job={job} view={view} onError={setError} /> : null}
           {can.stop === true ? <StopButton job={job} pr={view.pr !== null} /> : null}
         </div>
@@ -567,7 +570,7 @@ function JobOutput({ view, live, onTab }: { view: JobView; live: boolean; onTab:
     return () => clearTimeout(t);
   }, [copied]);
   return (
-    <div className="rounded-xl border bg-card">
+    <div className="rounded-xl border bg-background">
       <div className="flex items-center gap-3 border-b p-4 @max-6xl:px-3 @max-6xl:py-2.5">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-stage-pr/12 text-stage-pr @max-6xl:size-7">
           <GitPullRequestIcon aria-hidden className="size-4" />
@@ -582,7 +585,7 @@ function JobOutput({ view, live, onTab }: { view: JobView; live: boolean; onTab:
               "PR"
             )}
           </div>
-          <div className="truncate text-xs text-muted-foreground">{view.prRequest?.title ?? "The agent has not asked for one yet"}</div>
+          <div className="line-clamp-2 text-xs break-words text-muted-foreground">{view.prRequest?.title ?? "No pull request yet"}</div>
         </div>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} initial={{ scale: 0.95, opacity: 0 }} key={badge.label} transition={enter}>
@@ -592,7 +595,7 @@ function JobOutput({ view, live, onTab }: { view: JobView; live: boolean; onTab:
       </div>
       <div className="p-4 @max-6xl:p-3">
         <h3 className="mb-2 text-xs font-medium text-muted-foreground">Latest from the agent</h3>
-        <div className="min-h-16 rounded-xl border p-3 text-sm/6 break-words whitespace-pre-wrap @max-6xl:min-h-0">
+        <div className="min-h-16 rounded-lg bg-accent/60 p-3 text-sm/6 break-words whitespace-pre-wrap @max-6xl:min-h-0">
           {text ? (
             <Clamped narrow="max-h-[12lh] @max-6xl:max-h-[5lh]">
               <AgentText text={text} />
@@ -718,23 +721,23 @@ export function RunReplay({ job, view, status, lastInitialKey, loadOlder, onTab,
     <MotionConfig reducedMotion="user">
       <div className="@container relative isolate flex w-full flex-col bg-background text-sm text-foreground">
         <TraceStrip trace={trace} starting={latestTurn(view)?.started === false} />
-        <div className="grid grid-cols-[minmax(0,1fr)] [grid-template-areas:'output'_'rail'_'activity'] @3xl:grid-cols-[17.5rem_minmax(0,1fr)] @3xl:grid-rows-[auto_1fr] @3xl:[grid-template-areas:'rail_output'_'rail_activity'] @6xl:grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,26rem)] @6xl:grid-rows-1 @6xl:[grid-template-areas:'rail_activity_output']">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 bg-sidebar p-3 [grid-template-areas:'output'_'rail'_'activity'] @3xl:grid-cols-[15rem_minmax(0,1fr)] @3xl:grid-rows-[auto_1fr] @3xl:[grid-template-areas:'rail_output'_'rail_activity'] @6xl:grid-cols-[15rem_minmax(0,1fr)_minmax(0,32%)] @6xl:grid-rows-1 @6xl:[grid-template-areas:'rail_activity_output']">
           {/* The shell's header and footer stick only on windows at least 32rem tall, so below that the rail and output stick to the top. */}
-          <aside aria-label="Plan" className="border-b [grid-area:rail] @3xl:border-e @3xl:border-b-0">
+          <aside aria-label="Plan" className="rig-panel min-w-0 [grid-area:rail]">
             <div className="flex flex-col gap-4 p-4 @3xl:sticky @3xl:top-0 @3xl:h-full @3xl:max-h-svh @3xl:overflow-y-auto @3xl:[@media(min-height:32rem)]:top-11 @3xl:[@media(min-height:32rem)]:max-h-[calc(100svh-5.25rem)]">
               <Plan steps={steps} live={working !== null} slotWait={!latestTurn(view) && view.stage === "queued"} footer={<Stats view={view} computeSeconds={computeSeconds} />} />
             </div>
           </aside>
-          <section aria-label="Output" className="border-b p-4 [grid-area:output] @6xl:border-s @6xl:border-b-0">
+          <section aria-label="Output" className="rig-panel min-w-0 p-3 [grid-area:output] @md:p-4">
             <div className="flex flex-col gap-4 @6xl:sticky @6xl:top-4 @6xl:max-h-[calc(100svh-2rem)] @6xl:overflow-y-auto @6xl:[@media(min-height:32rem)]:top-15 @6xl:[@media(min-height:32rem)]:max-h-[calc(100svh-6.25rem)]">
-              <h2 className="-mb-2 hidden font-medium @6xl:block">Output</h2>
+              <h2 className="-mb-2 text-base font-semibold tracking-tight">Output</h2>
               <NextAction job={job} view={view} />
               <JobOutput view={view} live={working !== null} onTab={onTab} />
               {details}
             </div>
           </section>
-          <section aria-labelledby={activityHeading} className="flex min-w-0 flex-col p-4 [grid-area:activity]">
-            <h2 id={activityHeading} className="mb-2 font-medium">
+          <section aria-labelledby={activityHeading} className="rig-panel flex min-w-0 flex-col p-2 py-4 [grid-area:activity] @md:p-4">
+            <h2 id={activityHeading} className="mb-2 px-1 text-base @md:px-0 font-semibold tracking-tight">
               Activity
             </h2>
             {view.hasOlder ? <ShowEarlier loadOlder={loadOlder} /> : null}

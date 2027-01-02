@@ -44,8 +44,8 @@ function Column({ lead, children }: { lead: ReactNode; children: ReactNode }) {
 export function JobTabs({ job, view, tab, onTab, timeline, command, activity, lead = null, onQuestion }: JobTabsProps) {
   return (
     <Tabs value={tab} onValueChange={(value) => onTab(jobTabOf(value))} className="gap-0">
-      <div className="overflow-x-auto border-b px-2 [scrollbar-width:none] @3xl:px-3">
-        <TabsList variant="underline" className="w-full min-w-max justify-start">
+      <div className="rig-job-tabs overflow-x-auto border-b px-1 py-1 [scrollbar-width:none] @md:px-3">
+        <TabsList variant="underline" aria-label="Job views" className="w-full min-w-max justify-start gap-0.5 @md:gap-1">
           {JOB_TABS.map((value) => {
             const { label, icon: Icon } = TAB[value];
             return (
@@ -53,7 +53,7 @@ export function JobTabs({ job, view, tab, onTab, timeline, command, activity, le
                 key={value}
                 value={value}
                 onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })}
-                className="flex-none px-2 text-[13px] sm:text-[13px] @max-md:[&>svg]:hidden @md:px-2.5"
+                className="flex-auto rounded-full px-1.5 @md:flex-none text-xs data-active:text-primary-text sm:text-xs @max-md:[&>svg]:hidden @md:px-3 @md:text-sm"
               >
                 <Icon aria-hidden />
                 {label}

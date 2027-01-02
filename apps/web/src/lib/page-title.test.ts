@@ -5,4 +5,6 @@ test("a page title leads with its most specific part, and the root template adds
   expect(pageTitle("Fix the login loop", "Jobs")).toEqual({ title: "Fix the login loop · Jobs" });
   expect(ROOT_TITLE.template.replace("%s", "Fix the login loop · Jobs")).toBe(documentTitle("Fix the login loop", "Jobs"));
   expect(documentTitle()).toBe(ROOT_TITLE.default);
+  expect(documentTitle()).toBe("RIG Product Factory");
+  expect(documentTitle("Inventory", "Jobs")).toBe("Inventory · Jobs · RIG Product Factory");
 });

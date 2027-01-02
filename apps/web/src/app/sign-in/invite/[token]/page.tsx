@@ -6,7 +6,7 @@ import { StandaloneHeading, StandalonePage } from "@/components/standalone-page"
 import { Button } from "@/components/ui/button";
 import { db } from "../../../../services";
 import { signInWithGitHub } from "../../actions";
-import { pageTitle } from "@/lib/page-title";
+import { APP_TITLE, pageTitle } from "@/lib/page-title";
 
 
 export const dynamic = "force-dynamic";
@@ -50,7 +50,7 @@ export default async function InviteLanding({ params }: { params: Promise<{ toke
   if (landing.kind === "unusable") return <UnusableInvite title={landing.title} body={landing.body} />;
   return (
     <StandalonePage>
-      <StandaloneHeading title="Join Marshal Factory">
+      <StandaloneHeading title={`Join ${APP_TITLE}`}>
         You are invited as the GitHub account{" "}
         <strong data-testid="invited-login" className="font-mono font-medium text-foreground">
           {landing.login}

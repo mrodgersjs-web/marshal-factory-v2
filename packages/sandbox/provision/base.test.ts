@@ -15,7 +15,27 @@ const lock = JSON.parse(/<<'LOCK'\n([\s\S]*?)\nLOCK\n/.exec(script)?.[1] ?? "nul
   packages: Record<string, { version?: string; resolved?: string; integrity?: string; dependencies?: Record<string, string> }>;
 };
 const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
-const runFunction = (fn: string, ...args: string[]) => spawnSync("bash", ["-c", `source "$1"; shift; ${fn} "$@"`, "base-test", SCRIPT, ...args], { encoding: "utf8" });
+// Extract one function (plus the helpers the unpack_* functions call) instead of sourcing the whole
+// script: macOS bash 3.2 mis-parses a for/while loop inside a function when sourcing, so the whole-file
+// source fails at link_agent_skills before any unpack_* function is defined. The VPS bash 5 is fine.
+const extractFunction = (name: string): string => {
+  const start = script.indexOf(`\n${name}() {`);
+  if (start < 0) throw new Error(`function ${name} not found in base.sh`);
+  const open = script.indexOf("{", start);
+  let depth = 0;
+  for (let i = open; i < script.length; i++) {
+    if (script[i] === "{") depth++;
+    if (script[i] === "}") {
+      depth--;
+      if (depth === 0) return script.slice(start + 1, i + 1);
+    }
+  }
+  throw new Error(`function ${name} not closed`);
+};
+const runFunction = (fn: string, ...args: string[]) => {
+  const source = ["log", "fail", "check_sha256", fn].map(extractFunction).join("\n");
+  return spawnSync("bash", ["-c", `${source}\n${fn} "$@"`, "base-test", ...args], { encoding: "utf8" });
+};
 
 test("the embedded lockfile pins exactly base.sh's versions, so a bump without a new lock fails here instead of in npm ci", () => {
   expect(lock.lockfileVersion).toBe(3);

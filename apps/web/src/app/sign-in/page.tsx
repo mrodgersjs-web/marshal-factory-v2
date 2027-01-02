@@ -1,11 +1,10 @@
 import { GitHubMark } from "@/components/brand/github-mark";
-import { RenderCredit } from "@/components/brand/render-credit";
 import { StandaloneHeading, StandalonePage } from "@/components/standalone-page";
 import { Button } from "@/components/ui/button";
 import { returnPath } from "@/lib/return-path";
 import { signInWithGitHub } from "./actions";
 import { PasskeySignIn } from "./passkey-sign-in";
-import { pageTitle } from "@/lib/page-title";
+import { APP_TITLE, pageTitle } from "@/lib/page-title";
 import { ownerBoundAt } from "@factory/db";
 import { authConfig } from "../../auth";
 import { db } from "../../services";
@@ -34,7 +33,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
   const urls = await oauthAppUrls();
   return (
     <StandalonePage>
-      <StandaloneHeading title="Sign in to Marshal Factory">Coding agents run each of your team&apos;s jobs in a cloud sandbox and hand back a PR.</StandaloneHeading>
+      <StandaloneHeading title={`Sign in to ${APP_TITLE}`}>Review jobs, follow agent progress and inspect pull requests.</StandaloneHeading>
       <div className="flex flex-col gap-2">
         <form action={signInWithGitHub}>
           {next && <input type="hidden" name="next" value={next} />}
@@ -47,7 +46,6 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
       </div>
       <p className="text-xs text-faint-foreground">Only the owner and invited members can sign in.</p>
       {urls ? <OAuthAppUrls {...urls} /> : null}
-      <RenderCredit className="self-start text-xs text-faint-foreground">Powered by Render</RenderCredit>
     </StandalonePage>
   );
 }

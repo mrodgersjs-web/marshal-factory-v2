@@ -16,21 +16,21 @@ function Title({ title }: { title: string }) {
 }
 
 test("the live count wins on mount when it already moved past the server's, and a later change follows", () => {
-  document.title = "Inbox (2) · Marshal Factory";
-  const { rerender, unmount } = render(<Title title="Inbox (3) · Marshal Factory" />);
-  expect(document.title).toBe("Inbox (3) · Marshal Factory");
-  rerender(<Title title="Inbox (4) · Marshal Factory" />);
-  expect(document.title).toBe("Inbox (4) · Marshal Factory");
+  document.title = "Inbox (2) · RIG Product Factory";
+  const { rerender, unmount } = render(<Title title="Inbox (3) · RIG Product Factory" />);
+  expect(document.title).toBe("Inbox (3) · RIG Product Factory");
+  rerender(<Title title="Inbox (4) · RIG Product Factory" />);
+  expect(document.title).toBe("Inbox (4) · RIG Product Factory");
   unmount();
 });
 
 test("a matching title writes nothing, and leaving never writes over the next page", () => {
-  document.title = "Inbox (2) · Marshal Factory";
-  const { unmount } = render(<Title title="Inbox (2) · Marshal Factory" />);
-  expect(document.title).toBe("Inbox (2) · Marshal Factory");
+  document.title = "Inbox (2) · RIG Product Factory";
+  const { unmount } = render(<Title title="Inbox (2) · RIG Product Factory" />);
+  expect(document.title).toBe("Inbox (2) · RIG Product Factory");
   unmount();
-  document.title = "Jobs · Marshal Factory";
-  expect(document.title).toBe("Jobs · Marshal Factory");
+  document.title = "Jobs · RIG Product Factory";
+  expect(document.title).toBe("Jobs · RIG Product Factory");
 });
 
 test("the Inbox title counts what needs the owner, and drops the count at zero", () => {

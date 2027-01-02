@@ -6,6 +6,7 @@ import { APIError, getOAuthState } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { and, eq, sql } from "drizzle-orm";
+import { APP_TITLE } from "./lib/page-title";
 import { db } from "./services";
 
 const REQUIRED = ["BETTER_AUTH_SECRET", "GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"] as const;
@@ -194,7 +195,7 @@ export function createAuth(config: AuthConfig, database: Db) {
     plugins: [
       passkey({
         rpID: hostname,
-        rpName: "Marshal Factory",
+        rpName: APP_TITLE,
         origin,
         // A passkey replaces GitHub's sign-in, so it must prove the person (PIN or biometric), not only a touch.
         authenticatorSelection: { userVerification: "required", residentKey: "required" },
